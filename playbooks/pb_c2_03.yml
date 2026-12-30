@@ -1,0 +1,49 @@
+name: PB-C2-03 - Alerta de Beaconing Comando y Control (C2)
+playbook_id: PB-C2-03
+incident_type: c2_beaconing_alert
+mitre_technique: T1071.001
+mitre_tactic: Command and Control
+nist_phases:
+  - Detection and Analysis
+  - Containment, Eradication, and Recovery
+  - Post-Incident Activity
+severity_floor: HIGH
+sla_minutes:
+  CRITICAL: 5
+  HIGH: 15
+  MEDIUM: 30
+  LOW: 60
+description: >-
+  Contención rápida ante tráfico periódico sospechoso hacia infraestructura
+  de comando y control (C2) detectado en sensores de red.
+steps:
+  - step_id: enrich_c2_indicator
+    action: enrich_indicator
+    description: Enriquecer dirección IP y dominio destino con contexto de amenazas.
+    simulated_duration_sec: 22
+    reversible: false
+    requires_hitl: false
+  - step_id: check_critical_allowlist
+    action: check_allowlist
+    description: Validar lista permitida de hosts críticos bancarios, NTP y monitoreo.
+    simulated_duration_sec: 8
+    reversible: false
+    requires_hitl: false
+  - step_id: block_perimeter_ip
+    action: block_ip
+    description: Agregar dirección IP maliciosa a la lista de bloqueo perimetral.
+    simulated_duration_sec: 24
+    reversible: true
+    requires_hitl: false
+  - step_id: isolate_endpoint_host
+    action: isolate_host
+    description: Aislar el equipo comprometido del segmento de red corporativa.
+    simulated_duration_sec: 28
+    reversible: true
+    requires_hitl: false
+  - step_id: open_p1_incident
+    action: open_ticket
+    description: Abrir incidente prioridad P1 y escalar al equipo de respuesta ante incidentes.
+    simulated_duration_sec: 15
+    reversible: false
+    requires_hitl: false

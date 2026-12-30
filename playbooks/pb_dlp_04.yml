@@ -1,0 +1,49 @@
+name: PB-DLP-04 - Intento de Exfiltración de Datos Sensibles (DLP)
+playbook_id: PB-DLP-04
+incident_type: pii_exfiltration_attempt
+mitre_technique: T1567
+mitre_tactic: Exfiltration
+nist_phases:
+  - Detection and Analysis
+  - Containment, Eradication, and Recovery
+  - Post-Incident Activity
+severity_floor: MEDIUM
+sla_minutes:
+  CRITICAL: 5
+  HIGH: 15
+  MEDIUM: 30
+  LOW: 60
+description: >-
+  Orquestación de contención, preservación forense y notificación a DPO/SOC
+  ante posibles salidas no autorizadas de información confidencial.
+steps:
+  - step_id: inspect_dlp_classification
+    action: inspect_classification
+    description: Inspeccionar etiquetas de clasificación y volumen estimado del envío.
+    simulated_duration_sec: 20
+    reversible: false
+    requires_hitl: false
+  - step_id: check_dlp_allowlist
+    action: check_allowlist
+    description: Verificar excepciones vigentes de transferencia aprobadas por cumplimiento.
+    simulated_duration_sec: 6
+    reversible: false
+    requires_hitl: false
+  - step_id: quarantine_payload
+    action: quarantine_payload
+    description: Poner en cuarentena el archivo o transferencia saliente detectada.
+    simulated_duration_sec: 24
+    reversible: true
+    requires_hitl: false
+  - step_id: preserve_forensic_snapshot
+    action: preserve_snapshot
+    description: Generar captura forense inmutable de metadatos y hash de evidencia.
+    simulated_duration_sec: 26
+    reversible: false
+    requires_hitl: false
+  - step_id: notify_dpo_and_soc
+    action: notify_dpo_soc
+    description: Notificar al Oficial de Protección de Datos (DPO) y líder de turno SOC.
+    simulated_duration_sec: 16
+    reversible: false
+    requires_hitl: true

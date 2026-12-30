@@ -1,0 +1,55 @@
+name: PB-PHISH-01 - Captura de Credenciales por Phishing
+playbook_id: PB-PHISH-01
+incident_type: phishing_credential_capture
+mitre_technique: T1566.002
+mitre_tactic: Initial Access
+nist_phases:
+  - Detection and Analysis
+  - Containment, Eradication, and Recovery
+  - Post-Incident Activity
+severity_floor: MEDIUM
+sla_minutes:
+  CRITICAL: 5
+  HIGH: 15
+  MEDIUM: 30
+  LOW: 60
+description: >-
+  Respuesta automatizada ante campañas o intentos de phishing con captura de
+  acceso dirigidos a colaboradores de Banco Andino Digital.
+steps:
+  - step_id: enrich_url_domain
+    action: enrich_indicator
+    description: Enriquecer URL y dominio remitente con feeds de inteligencia sintética.
+    simulated_duration_sec: 18
+    reversible: false
+    requires_hitl: false
+  - step_id: check_domain_allowlist
+    action: check_allowlist
+    description: Verificar que el dominio y host no pertenezcan a la lista permitida corporativa.
+    simulated_duration_sec: 6
+    reversible: false
+    requires_hitl: false
+  - step_id: block_sender_domain
+    action: block_domain
+    description: Bloquear dominio remitente en la pasarela de correo y DNS perimetral.
+    simulated_duration_sec: 22
+    reversible: true
+    requires_hitl: false
+  - step_id: revoke_active_session
+    action: revoke_session
+    description: Revocar sesiones activas del usuario afectado en el gestor de identidad.
+    simulated_duration_sec: 15
+    reversible: true
+    requires_hitl: false
+  - step_id: require_user_step_up
+    action: require_step_up
+    description: Exigir verificación adicional reforzada en el próximo inicio de sesión.
+    simulated_duration_sec: 12
+    reversible: true
+    requires_hitl: false
+  - step_id: open_soc_ticket
+    action: open_ticket
+    description: Registrar incidente y evidencias en la cola operativa del SOC.
+    simulated_duration_sec: 14
+    reversible: false
+    requires_hitl: false

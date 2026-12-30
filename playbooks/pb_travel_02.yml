@@ -1,0 +1,50 @@
+name: PB-TRAVEL-02 - Inicio de Sesión con Viaje Imposible
+playbook_id: PB-TRAVEL-02
+incident_type: impossible_travel_login
+mitre_technique: T1078
+mitre_tactic: Defense Evasion / Initial Access
+nist_phases:
+  - Detection and Analysis
+  - Containment, Eradication, and Recovery
+  - Post-Incident Activity
+severity_floor: LOW
+sla_minutes:
+  CRITICAL: 5
+  HIGH: 15
+  MEDIUM: 30
+  LOW: 60
+description: >-
+  Respuesta ante accesos consecutivos desde ubicaciones geográficas
+  incompatibles con el tiempo de desplazamiento físico.
+steps:
+  - step_id: enrich_asn_geo
+    action: enrich_indicator
+    description: Consultar ASN, reputación de IP y geolocalización aproximada del acceso.
+    simulated_duration_sec: 20
+    reversible: false
+    requires_hitl: false
+  - step_id: compare_access_baseline
+    action: compare_baseline
+    description: Comparar el evento con la línea base de ubicaciones y horarios del usuario.
+    simulated_duration_sec: 16
+    reversible: false
+    requires_hitl: false
+  - step_id: check_corp_allowlist
+    action: check_allowlist
+    description: Confirmar si la IP pertenece a VPN corporativa o monitoreo autorizado.
+    simulated_duration_sec: 6
+    reversible: false
+    requires_hitl: false
+  - step_id: step_up_or_suspend
+    action: require_step_up
+    description: Aplicar desafío reforzado o suspender acceso si la severidad es CRITICAL.
+    simulated_duration_sec: 18
+    reversible: true
+    requires_hitl: false
+    escalate_action_on_critical: suspend_account
+  - step_id: notify_soc_analyst
+    action: notify_analyst
+    description: Enviar resumen correlacionado al analista SOC de turno.
+    simulated_duration_sec: 12
+    reversible: false
+    requires_hitl: false

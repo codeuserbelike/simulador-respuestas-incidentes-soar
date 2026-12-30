@@ -1,0 +1,226 @@
+{
+  "organization": "Banco Andino Digital",
+  "framework": "NIST SP 800-61 Rev. 2",
+  "mode": "ENFORCE",
+  "total_alerts": 120,
+  "dispositions": {
+    "CONTAINED": 96,
+    "ESCALATED_HITL": 15,
+    "SUPPRESSED_ALLOWLIST": 9,
+    "DRY_RUN_LOGGED": 0
+  },
+  "auto_closed_false_positives": 9,
+  "false_containment_count": 0,
+  "containment_rate_pct": 100.0,
+  "avg_mttd_minutes": 1.37,
+  "avg_manual_mttr_minutes": 42.86,
+  "avg_soar_mttr_minutes": 1.56,
+  "mttr_reduction_pct": 96.36,
+  "manual_sla_compliance_pct": 18.33,
+  "soar_sla_compliance_pct": 100.0,
+  "critical_soar_sla_pct": 100.0,
+  "audit_records_count": 606,
+  "rollback_actions_count": 221,
+  "by_playbook": {
+    "PB-C2-03": {
+      "alerts": 28,
+      "manual_mttr_minutes": 54.29,
+      "soar_mttr_minutes": 1.54,
+      "reduction_pct": 97.17,
+      "mitre_technique": "T1071.001"
+    },
+    "PB-DLP-04": {
+      "alerts": 18,
+      "manual_mttr_minutes": 55.5,
+      "soar_mttr_minutes": 2.68,
+      "reduction_pct": 95.17,
+      "mitre_technique": "T1567"
+    },
+    "PB-PHISH-01": {
+      "alerts": 44,
+      "manual_mttr_minutes": 38.12,
+      "soar_mttr_minutes": 1.41,
+      "reduction_pct": 96.31,
+      "mitre_technique": "T1566.002"
+    },
+    "PB-TRAVEL-02": {
+      "alerts": 30,
+      "manual_mttr_minutes": 31.55,
+      "soar_mttr_minutes": 1.15,
+      "reduction_pct": 96.35,
+      "mitre_technique": "T1078"
+    }
+  },
+  "by_severity": {
+    "CRITICAL": {
+      "alerts": 31,
+      "sla_target_minutes": 5.0,
+      "manual_sla_pct": 0.0,
+      "soar_sla_pct": 100.0
+    },
+    "HIGH": {
+      "alerts": 45,
+      "sla_target_minutes": 15.0,
+      "manual_sla_pct": 0.0,
+      "soar_sla_pct": 100.0
+    },
+    "MEDIUM": {
+      "alerts": 33,
+      "sla_target_minutes": 30.0,
+      "manual_sla_pct": 33.33,
+      "soar_sla_pct": 100.0
+    },
+    "LOW": {
+      "alerts": 11,
+      "sla_target_minutes": 60.0,
+      "manual_sla_pct": 100.0,
+      "soar_sla_pct": 100.0
+    }
+  },
+  "sample_audit_log": [
+    {
+      "audit_id": "AUD-00001",
+      "alert_id": "ALT-0001",
+      "playbook_id": "PB-C2-03",
+      "step_id": "enrich_c2_indicator",
+      "action": "enrich_indicator",
+      "target": "ALT-0001",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00002",
+      "alert_id": "ALT-0001",
+      "playbook_id": "PB-C2-03",
+      "step_id": "check_critical_allowlist",
+      "action": "check_allowlist",
+      "target": "ALT-0001",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00003",
+      "alert_id": "ALT-0001",
+      "playbook_id": "PB-C2-03",
+      "step_id": "block_perimeter_ip",
+      "action": "block_ip",
+      "target": "198.51.100.67",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": "RB-0001",
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00004",
+      "alert_id": "ALT-0001",
+      "playbook_id": "PB-C2-03",
+      "step_id": "isolate_endpoint_host",
+      "action": "isolate_host",
+      "target": "WKS-AND-118",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": "RB-0002",
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00005",
+      "alert_id": "ALT-0001",
+      "playbook_id": "PB-C2-03",
+      "step_id": "open_p1_incident",
+      "action": "open_ticket",
+      "target": "ALT-0001",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00006",
+      "alert_id": "ALT-0002",
+      "playbook_id": "PB-C2-03",
+      "step_id": "enrich_c2_indicator",
+      "action": "enrich_indicator",
+      "target": "ALT-0002",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00007",
+      "alert_id": "ALT-0002",
+      "playbook_id": "PB-C2-03",
+      "step_id": "check_critical_allowlist",
+      "action": "check_allowlist",
+      "target": "ALT-0002",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00008",
+      "alert_id": "ALT-0002",
+      "playbook_id": "PB-C2-03",
+      "step_id": "block_perimeter_ip",
+      "action": "block_ip",
+      "target": "198.51.100.69",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": "RB-0003",
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00009",
+      "alert_id": "ALT-0002",
+      "playbook_id": "PB-C2-03",
+      "step_id": "isolate_endpoint_host",
+      "action": "isolate_host",
+      "target": "WKS-AND-106",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": "RB-0004",
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00010",
+      "alert_id": "ALT-0002",
+      "playbook_id": "PB-C2-03",
+      "step_id": "open_p1_incident",
+      "action": "open_ticket",
+      "target": "ALT-0002",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00011",
+      "alert_id": "ALT-0003",
+      "playbook_id": "PB-PHISH-01",
+      "step_id": "enrich_url_domain",
+      "action": "enrich_indicator",
+      "target": "ALT-0003",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    },
+    {
+      "audit_id": "AUD-00012",
+      "alert_id": "ALT-0003",
+      "playbook_id": "PB-PHISH-01",
+      "step_id": "check_domain_allowlist",
+      "action": "check_allowlist",
+      "target": "ALT-0003",
+      "mode": "ENFORCE",
+      "status": "APPLIED",
+      "rollback_id": null,
+      "timestamp_utc": "2026-12-30T02:59:52Z"
+    }
+  ]
+}
